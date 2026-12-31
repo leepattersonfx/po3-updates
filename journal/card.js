@@ -27,7 +27,7 @@ async function drawCard(cv,t,o={}){
  const main=o.hide?(k.r!==null?(k.r>=0?'+':'')+k.r.toFixed(1)+'R':k.pts!==null?(k.pts>=0?'+':'')+k.pts.toFixed(1)+' pts':win?'Win':'Loss'):usd(k.pnl);
  c.shadowColor=A;c.shadowBlur=36;tx(main,64,1092,'700 '+(main.length>8?158:200)+'px '+F,'#fff','left',W-128);c.shadowBlur=0;
  const cell=(l,v,x)=>{tx(l,x,1176,'500 34px '+B,'#a8bcad');tx(v,x,1226,'700 42px '+F,'#fff','left',215)};
- cell('Size',(num(t.qty)||0)+(/USD/.test(t.sym)?' lots':''),70);cell('Held',held(t),270);if(!o.hide&&k.r!==null)cell('Result',(k.r>=0?'+':'')+k.r.toFixed(1)+'R',470);
+ cell('Size',(num(t.qty)||0)+(/USD/.test(t.sym)?' lots':''),70);cell('Held',held(t),270);if(!o.hide&&k.r!==null&&Math.abs(k.r)>=.05)cell('Result',(k.r>=0?'+':'')+k.r.toFixed(1)+'R',470);
  const ru=t.rules||[];if(ru.length){tx('My rules',670,1176,'500 34px '+B,'#a8bcad');ru.forEach((on,i)=>{const x=684+i*42;c.save();c.translate(x,1212);c.rotate(Math.PI/4);c.fillStyle=on?'#fff':'#ffffff3d';c.fillRect(-11,-11,22,22);c.restore()})}
  const gi=grade(t);if(L){c.save();c.beginPath();c.arc(W-108,1206,56,0,7);c.clip();c.drawImage(L,W-168,1146,120,120);c.restore()}
  tx([o.name,t.model].filter(Boolean).join('  |  '),70,1296,'500 33px '+B,'#a8bcad','left',700);if(gi!==null)tx(GRADES[gi][0],W-70,1302,'700 34px '+F,GRADES[gi][1],'right');
