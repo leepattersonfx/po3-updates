@@ -23,7 +23,7 @@ const real=()=>{if(sample){sample=false;T=[]}};
 async function saveTrade(t){return guard(async()=>{const{id,...d}=t;await S.put('trade',id,d);real();T=T.filter(x=>x.id!==id);T.push(t);order();sel=tday(t);month=sel.slice(0,7)},'Trade saved')}
 
 // ---------- pictures
-const shrink=(f,m=1400)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const z=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*z;c.height=i.height*z;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(new Error('That picture could not be read')),'image/jpeg',.82)};i.onerror=()=>no(new Error('That picture could not be read'));i.src=u});
+const shrink=(f,m=1280)=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onload=()=>{const z=Math.min(1,m/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*z;c.height=i.height*z;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);const enc=q=>c.toBlob(b=>!b?no(new Error('That picture could not be read')):b.size>140000&&q>.45?enc(q-.12):ok(b),'image/jpeg',q);enc(.8)};i.onerror=()=>no(new Error('That picture could not be read'));i.src=u});
 const url=async p=>urls[p]||(urls[p]=await S.img(p));
 const strip=(a,del)=>`<div class="shots">${(a||[]).map(p=>`<div><img data-img="${esc(p)}" alt="Chart screenshot">${del?`<button type="button" data-delimg="${esc(p)}" aria-label="Remove screenshot">✕</button>`:''}</div>`).join('')}</div>`;
 const fill=root=>root.querySelectorAll('img[data-img]').forEach(async i=>{const u=await url(i.dataset.img);if(u)i.src=u;else i.alt='Screenshot unavailable'});
