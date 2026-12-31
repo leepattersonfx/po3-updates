@@ -87,16 +87,17 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{f
 dialog{background:var(--p);color:var(--ink);border:1px solid var(--gd);border-radius:14px;padding:0;width:min(720px,100% - 20px);max-height:calc(100% - 20px)}dialog:focus{outline:0}dialog::backdrop{background:#000c}
 dialog form,dialog .in{padding:18px;display:grid;gap:14px}.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:560px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}}.f .w2{grid-column:span 2}.f .w4{grid-column:1/-1}
 .ck{display:flex;gap:10px;align-items:center;min-height:40px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--g);flex:none}
-.foot{position:sticky;bottom:0;background:var(--p);padding:12px 0;border-top:1px solid var(--ln)}#calc{background:var(--p2);border-radius:8px;padding:12px 14px;font-family:var(--h);font-size:18px}
+.foot{position:sticky;bottom:0;background:var(--p);padding:12px 0;border-top:1px solid var(--ln)}.upz{display:flex;gap:14px;align-items:center;justify-content:space-between;border:1px dashed var(--gd);border-radius:10px;padding:12px 14px;background:var(--p2)}.upz .b{flex:none}#calc{background:var(--p2);border-radius:8px;padding:12px 14px;font-family:var(--h);font-size:18px}
 .sw{display:flex;gap:8px;flex-wrap:wrap}.sw button[aria-pressed=true]{border-color:var(--g);color:var(--g)}#big{max-width:400px;margin:auto;width:100%}
 #toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--g);color:#041003;font-weight:600;padding:10px 18px;border-radius:8px;z-index:99;max-width:92%}#toast.bad{background:var(--r)}
 </style>
 <dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
 
-<script src="config.js"></script>
+<script src="config.js?v=7"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
-<script src="core.js"></script>
-<script src="card.js"></script>
-<script src="app.js"></script>
+<script src="core.js?v=7"></script>
+<script src="card.js?v=7"></script>
+<script src="read.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>

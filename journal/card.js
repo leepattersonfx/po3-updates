@@ -4,7 +4,7 @@ const grade=t=>{const r=t.rules||[];if(!r.length)return null;const k=r.filter(Bo
 const BGS=[['lab','Lab'],['smoke','Smoke'],['candles','Candles'],['photo','My photo']];
 let LOGO;const logo=()=>LOGO||(LOGO=new Promise(ok=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='logo.jpg'}));
 const rnd=s=>{let a=0;for(const c of String(s))a=a*31+c.charCodeAt(0)|0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}};
-const held=t=>{if(!t.in||!t.out)return'-';const m=Math.round((new Date(t.out)-new Date(t.in))/6e4);return m<1?Math.max(1,Math.round((new Date(t.out)-new Date(t.in))/1000))+'s':m<60?m+'m':m<1440?Math.floor(m/60)+'h '+m%60+'m':Math.round(m/1440)+'d'};
+const held=t=>{if(!t.in||!t.out||t.in===t.out)return'-';const m=Math.round((new Date(t.out)-new Date(t.in))/6e4);return m<1?Math.max(1,Math.round((new Date(t.out)-new Date(t.in))/1000))+'s':m<60?m+'m':m<1440?Math.floor(m/60)+'h '+m%60+'m':Math.round(m/1440)+'d'};
 const usd=(n,d)=>(n<0?'-':'+')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:d??(n%1?2:0),maximumFractionDigits:d??2});
 async function drawCard(cv,t,o={}){
  const W=1080,H=1350,s=o.scale||1;cv.width=W*s;cv.height=H*s;const c=cv.getContext('2d');c.scale(s,s);
