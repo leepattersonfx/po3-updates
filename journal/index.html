@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PO3 Lab Journal</title>
+<meta name="claude:search" content="PO3 Lab Journal is a trading journal web app. Traders log or import trades, get P&L, R and killzone worked out for them, write daily notes with screenshots, keep playbooks and turn each trade into a shareable trading card. Black and neon green laboratory look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040805">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{--bg:#040805;--p:#0b140e;--p2:#122018;--ln:#1f3628;--ink:#eaf6ec;--mut:#93ab9a;--g:#4dff2e;--gd:#1c7a12;--r:#ff5a5f;--rd:#7d1f28;--h:"Chakra Petch",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;color-scheme:dark;overflow-x:clip}
+h1,h2,h3,.num{font-family:var(--h);line-height:1.1;margin:0}h2{font-size:20px}h3{font-size:17px}p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;background:#060c08;border:1px solid var(--ln);border-radius:8px;padding:10px 12px;min-height:44px}
+textarea{min-height:110px;resize:vertical}label{display:block;font-size:14px;color:var(--mut)}label>input,label>select,label>textarea{margin-top:4px;color:var(--ink);font-size:16px}
+.b{border:1px solid var(--ln);background:var(--p2);border-radius:8px;min-height:44px;padding:8px 16px;cursor:pointer;font-weight:600;display:inline-flex;gap:8px;align-items:center;justify-content:center;text-decoration:none}
+.b.go{background:var(--g);color:#041003;border-color:var(--g)}.b.no{color:var(--r)}.b:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}.up{color:var(--g)}.dn{color:var(--r)}.mut{color:var(--mut)}.sm{font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}[hidden]{display:none!important}
+.pan{background:var(--p);border:1px solid var(--ln);border-radius:12px;padding:16px}.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#auth{min-height:100%;display:grid;grid-template-columns:1.1fr 1fr}
+#auth .art{background:#000 url(logo.jpg) center/cover;min-height:260px}
+#auth form{align-self:center;justify-self:center;width:min(400px,100% - 40px);display:grid;gap:14px;padding:32px 0}
+#auth h1{font-size:38px}#auth .lnk{background:none;border:0;color:var(--g);cursor:pointer;min-height:44px;padding:0;text-align:left}
+@media(max-width:760px){#auth{grid-template-columns:1fr;grid-template-rows:auto 1fr}#auth .art{aspect-ratio:1.35;background-position:50% 42%}#auth form{align-self:start}}
+</style>
+<main id="auth" hidden>
+ <div class="art" role="img" aria-label="PO3 Lab logo: a masked trader behind a glowing green flask"></div>
+ <form id="af">
+  <h1 id="at">Sign in to your journal</h1>
+  <p class="mut" id="as">Your trades, notes and cards are saved to your own account.</p>
+  <label id="anw" hidden>Name on your cards<input id="an" autocomplete="nickname" maxlength="24"></label>
+  <label>Email<input id="ae" type="email" autocomplete="email" required></label>
+  <label id="apw">Password<input id="ap" type="password" autocomplete="current-password" minlength="8"></label>
+  <label id="acw" hidden>Student access code<input id="ac" autocomplete="off"></label>
+  <p id="am" role="alert" class="dn sm"></p>
+  <button class="b go" id="ab">Sign in</button>
+  <div class="row sp"><button type="button" class="lnk" id="asw">Create an account</button><button type="button" class="lnk" id="afg">Forgot password</button></div>
+ </form>
+</main>
+
+<style>
+#app{max-width:1180px;margin:auto;padding:14px 16px 110px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}header img{width:44px;height:44px;border-radius:50%}header b{font:700 18px var(--h);flex:1}
+#note{background:var(--p2);border:1px solid var(--ln);border-radius:8px;padding:10px 14px;margin-bottom:12px;font-size:14px}
+#hero{position:relative;border:1px solid var(--gd);border-radius:14px;overflow:hidden;min-height:170px;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:18px 20px;background:#000 url(logo.jpg) 50% 30%/cover}
+#hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#040805 6%,#040805b8 45%,#04080566 70%,#040805d9)}#hero.loss{border-color:var(--rd)}
+#hero>*{position:relative}#hero h1{font-size:clamp(28px,5.4vw,46px)}#hero .num{font-size:clamp(30px,6.4vw,56px);font-weight:700;white-space:nowrap}
+#days{display:flex;gap:6px;align-items:flex-end;height:104px;margin:12px 0;overflow-x:auto}
+.tube{flex:1 0 26px;max-width:54px;height:100%;background:none;border:0;padding:0;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;font-size:13px;color:var(--mut)}
+.tube i{display:flex;align-items:flex-end;height:78px;border:1px solid var(--ln);border-top-width:3px;border-radius:3px 3px 14px 14px;overflow:hidden}.tube u{display:block;width:100%;background:linear-gradient(var(--g),var(--gd))}.tube.l u{background:linear-gradient(var(--r),var(--rd))}.tube.on i{border-color:var(--ink)}.tube.on{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}.c4{grid-column:span 4}.c6{grid-column:span 6}.c8{grid-column:span 8}.c12{grid-column:span 12}
+@media(max-width:900px){.c4,.c8{grid-column:span 6}}@media(max-width:640px){.c4,.c6,.c8{grid-column:span 12}}
+.pan h2{margin-bottom:10px}.kv{display:flex;justify-content:space-between;padding:7px 0;border-top:1px solid var(--ln);gap:12px}.kv b{font-variant-numeric:tabular-nums}
+.tr{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--ln);padding:11px 0;cursor:pointer;min-height:44px}.tr>span:first-child{flex:1}.tr b.p{font-family:var(--h);white-space:nowrap}
+.flask{width:130px;flex:none}.fw{display:flex;gap:14px;align-items:center}.fw>div{flex:1}
+nav{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:2px;background:#0b140ef5;border:1px solid var(--gd);border-radius:16px;padding:5px;z-index:5;max-width:calc(100% - 16px)}
+nav button{background:none;border:0;border-radius:11px;min-height:52px;width:66px;cursor:pointer;font-size:13px;color:var(--mut);display:grid;place-items:center;gap:1px;padding:4px 0}nav button.on{background:var(--g);color:#041003;font-weight:700}nav svg{width:21px;height:21px}
+@media(max-width:480px){nav button{width:56px}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th{font-weight:600;color:var(--mut);text-align:left;font-size:14px}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--ln);white-space:nowrap}tbody tr{cursor:pointer}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cal small{color:var(--mut);text-align:center}.cal button{aspect-ratio:1;max-height:84px;width:100%;border:1px solid var(--ln);border-radius:8px;background:#060c08;cursor:pointer;padding:4px;font-size:13px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;overflow:hidden}.cal .w{background:#12420c;border-color:var(--gd)}.cal .l{background:#43131a;border-color:var(--rd)}.cal b{font-size:13px}
+.shots{display:flex;gap:10px;flex-wrap:wrap}.shots div{position:relative}.shots img{height:96px;max-width:200px;object-fit:cover;border-radius:8px;border:1px solid var(--ln);cursor:zoom-in;display:block}.shots button{position:absolute;right:4px;top:4px;background:#000c;border:0;border-radius:6px;min-width:32px;min-height:32px;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}@media(max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+.cd{background:none;border:0;padding:0;cursor:pointer;border-radius:14px;transition:transform .2s}.cd:hover{transform:perspective(700px) rotateY(-7deg) rotateX(3deg) scale(1.02)}.cd canvas,#big canvas,#big img{width:100%;display:block;border-radius:5.5%}
+.bar{display:grid;grid-template-columns:minmax(90px,1.1fr) 2fr auto;gap:10px;align-items:center;padding:6px 0;font-size:15px}.bar i{height:14px;background:var(--g);border-radius:0 4px 4px 0;display:block;min-width:2px}.bar i.l{background:var(--r)}
+.empty{padding:26px 0;color:var(--mut)}.vh{margin:18px 0 12px}
+</style>
+<div id="app" hidden>
+ <header><img src="logo.jpg" alt=""><b>PO3 Lab Journal</b><button class="b go" id="add">Add trade</button><button class="b" id="me" aria-label="Account and settings">Account</button></header>
+ <div id="note" hidden></div>
+ <section id="hero"><div><p class="mut" id="hs"></p><h1 id="ht"></h1></div><div class="num" id="hp"></div></section>
+ <div id="days" aria-label="Recent trading days"></div>
+ <main id="v"></main>
+ <nav id="nav" aria-label="Sections"></nav>
+</div>
+
+<style>
+dialog{background:var(--p);color:var(--ink);border:1px solid var(--gd);border-radius:14px;padding:0;width:min(720px,100% - 20px);max-height:calc(100% - 20px)}dialog::backdrop{background:#000c}
+dialog form,dialog .in{padding:18px;display:grid;gap:14px}.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}@media(max-width:560px){.f{grid-template-columns:repeat(2,minmax(0,1fr))}}.f .w2{grid-column:span 2}.f .w4{grid-column:1/-1}
+.ck{display:flex;gap:10px;align-items:center;min-height:40px;color:var(--ink);font-size:16px}.ck input{width:22px;height:22px;min-height:0;margin:0;accent-color:var(--g);flex:none}
+.foot{position:sticky;bottom:0;background:var(--p);padding:12px 0;border-top:1px solid var(--ln)}#calc{background:var(--p2);border-radius:8px;padding:12px 14px;font-family:var(--h);font-size:18px}
+.sw{display:flex;gap:8px;flex-wrap:wrap}.sw button[aria-pressed=true]{border-color:var(--g);color:var(--g)}#big{max-width:400px;margin:auto;width:100%}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);background:var(--g);color:#041003;font-weight:600;padding:10px 18px;border-radius:8px;z-index:99;max-width:92%}#toast.bad{background:var(--r)}
+</style>
+<dialog id="dlg"></dialog><div id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="core.js"></script>
+<script src="card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
