@@ -168,6 +168,6 @@ if(window.PO3?.url&&!sb){$('auth').hidden=false;$('am').textContent='The sign-in
 else if(!sb)start();else{authMode(false);sb.auth.onAuthStateChange((ev,ses)=>{if(ev==='PASSWORD_RECOVERY')setTimeout(newPass,300)});sb.auth.getSession().then(({data})=>data.session?start(data.session):$('auth').hidden=false)}
 
 // ---------- keep open pages up to date: GitHub lets browsers hold an old copy for a while
-const VER='10';async function fresh(){if(!window.PO3?.url||dlg.open||location.hash||!$('auth').hidden&&$('ae').value)return;try{const v=(await(await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||dlg.open||sessionStorage.getItem('po3v')===v)return;sessionStorage.setItem('po3v',v);location.replace(location.pathname+'?v='+v)}catch{}}
+const VER='11';async function fresh(){if(!window.PO3?.url||dlg.open||location.hash||!$('auth').hidden&&$('ae').value)return;try{const v=(await(await fetch('version.txt?t='+Date.now(),{cache:'no-store'})).text()).trim();if(!/^\d+$/.test(v)||+v<=+VER||dlg.open||sessionStorage.getItem('po3v')===v)return;sessionStorage.setItem('po3v',v);location.replace(location.pathname+'?v='+v)}catch{}}
 setTimeout(fresh,1500);document.addEventListener('visibilitychange',()=>{if(!document.hidden)fresh()});
 }
